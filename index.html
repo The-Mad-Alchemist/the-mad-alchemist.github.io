@@ -930,3 +930,63 @@ function verifySerial() {
   draw();
 })();
 </script>
+<div id="tma-library" style="max-width:680px;margin:12px auto;background:#0d120f;border:1px solid #1f2d25;border-top:3px solid #10b981;border-radius:14px;padding:16px;font-family:sans-serif;color:#f8fafc">
+  <div style="color:#10b981;font-size:16px;font-weight:700;margin-bottom:8px">The Mad Alchemist™ • Manifesto, Today's Classes &amp; Interactive Workbook</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+    <button type="button" onclick="tmaOpenBook('manifesto')" style="background:#10b981!important;color:#fff!important;padding:7px 11px;font-size:12px">&#128214; Manifesto</button>
+    <button type="button" onclick="tmaOpenBook('matrix')" style="background:#e11d48!important;color:#fff!important;padding:7px 11px;font-size:12px">&#9878; Elements 0.0–9.0</button>
+    <button type="button" onclick="tmaOpenBook('classes')" style="background:#141d18!important;color:#34d399!important;border:1px solid #10b981!important;padding:7px 11px;font-size:12px">&#127891; Today's Classes</button>
+    <button type="button" onclick="tmaOpenBook('workbook')" style="background:#141d18!important;color:#fbbf24!important;border:1px solid #e11d48!important;padding:7px 11px;font-size:12px">&#9997; Workbook &amp; Answers</button>
+  </div>
+  <div id="tma-reader-box" style="background:#030504;border:1px solid #1f2d25;border-radius:10px;padding:12px;font-size:13px;line-height:1.6">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <strong id="tma-book-title" style="color:#34d399">01. CORE MANIFESTO: THE MAD ALCHEMIST™</strong>
+      <div style="display:flex;gap:6px">
+        <button type="button" onclick="tmaReadAloud()" style="background:#10b981!important;color:#fff!important;padding:4px 10px;font-size:11px">&#128266; Play Voice</button>
+        <button type="button" onclick="window.speechSynthesis.cancel()" style="background:#e11d48!important;color:#fff!important;padding:4px 8px;font-size:11px">&#9209; Stop</button>
+      </div>
+    </div>
+    <div id="tma-book-body" style="color:#e2e8f0"></div>
+  </div>
+</div>
+<script>
+(function(){
+  const lib=document.getElementById('tma-library'),hub=document.getElementById('tma-all');
+  if(lib&&hub&&hub.nextSibling)document.body.insertBefore(lib,hub.nextSibling);
+  const content={
+    manifesto:{
+      title:"01. CORE MANIFESTO • THE MAD ALCHEMIST™ & BLACKAUfx (BAX)",
+      html:"<p>Founded by <b>Sanam Ermakova</b> at <b>Node 01: Arambol, Goa, India</b> across 3,000+ hours of research and 1,500+ pages (<i>Zero Lie Vol. 1 &amp; 2</i>, <i>Fragile Ego Vol. 1 &amp; 2</i>, <i>The Fifth Element</i>, and the <i>600-Page Technical Dossier</i>).</p><p>Operating alongside <b>BlackAUfx (BAX)</b>, <b>The Inner Circle Collective™</b>, <b>The Collection Desk™</b>, and <b>BrokerageKillers.com™</b>, the system replaces middleman commissions and paid ad burn with transparent unit-cost parity and human-governed software.</p>"
+    },
+    matrix:{
+      title:"02. ELEMENTS & COMPOUNDS DASHBOARD • SYSTEM MATRIX (0.0–9.0)",
+      html:"<p><b>Elements (Tier 0 Raw Units):</b> Land, freshwater, sand, timber, solar/airspace, and direct rental units indexed with 0.00 debt leverage and London Gold Fix parity.<br><b>Compounds (Verified Ventures):</b> Cafés, boutique stays, and craft brands audited by BAX with a <b>25% minimum seller margin floor</b> and 15%–35% peer privileges out of replaced ad spend.<br><b>Layers 0.0–9.0:</b> 0.0 Zero-Point Genesis (Inheritance Codex Aether) → 1.0 Collective Pool (#001–#600) → 6.0 BAX &amp; AUMMTesseract™ Engine → 8.0 Anti-Illusionism → 9.0 Node 01 Goa &amp; BrokerageKillers.com™ (Feb 28, 2027).</p>"
+    },
+    classes:{
+      title:"03. TODAY'S CLASSES & STUDIES OF THE DAY ("+new Date().toDateString()+")",
+      html:"<ul><li><b>Session 1 (Foundations):</b> Unit-Cost Parity vs. Artificial Markups (<i>Zero Lie Vol. 1</i>).</li><li><b>Session 2 (MOTE™ Taxonomy Drill):</b> #001 The Mad Alchemist™, #002 MOTE™, Geoyantrix™, AUMMTesseract™, and AUMFulcrum™.</li><li><b>Session 3 (Lab &amp; Registry Practice):</b> 25% Seller Margin Floor audit &amp; SHA-256 receipt custody at Node 01: Goa.</li></ul>"
+    },
+    workbook:{
+      title:"04. INTERACTIVE WORKBOOK, PLAYBOOK & ANSWER KEY",
+      html:"<p><b>Q1:</b> What is the minimum seller margin floor enforced by BlackAUfx (BAX)?<br><select id='wq1' style='margin-top:4px;padding:5px'><option value=''>-- Select Answer --</option><option value='10'>10%</option><option value='25'>25% Minimum Seller Floor</option><option value='50'>50%</option></select></p><p><b>Q2:</b> What debt leverage ratio is required for Tier 0 Elements?<br><select id='wq2' style='margin-top:4px;padding:5px'><option value=''>-- Select Answer --</option><option value='0'>0.00 (Zero Debt Leverage)</option><option value='2'>2.5x Leverage</option></select></p><button type='button' onclick='tmaGrade()' style='background:#10b981!important;color:#fff!important;padding:6px 12px;font-size:12px'>Check Workbook Answers</button><div id='wscore' style='margin-top:8px;color:#34d399;font-weight:700'></div>"
+    }
+  };
+  window.tmaOpenBook=function(k){
+    document.getElementById('tma-book-title').textContent=content[k].title;
+    document.getElementById('tma-book-body').innerHTML=content[k].html;
+  };
+  window.tmaGrade=function(){
+    const a1=document.getElementById('wq1').value,a2=document.getElementById('wq2').value;
+    let s=(a1==='25'?1:0)+(a2==='0'?1:0);
+    document.getElementById('wscore').textContent='Score: '+s+'/2 — '+(s===2?'Verified! Answers: 25% Seller Floor & 0.00 Debt Leverage.':'Review Layers 02 & 6.0: Answers are 25% Seller Floor and 0.00 Debt Leverage.');
+  };
+  window.tmaReadAloud=function(){
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const txt=document.getElementById('tma-book-title').textContent+'. '+document.getElementById('tma-book-body').innerText;
+      window.speechSynthesis.speak(new SpeechSynthesisUtterance(txt));
+    }
+  };
+  tmaOpenBook('manifesto');
+})();
+</script>
