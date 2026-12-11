@@ -834,3 +834,56 @@ function verifySerial() {
     box-shadow: 0 4px 16px rgba(16, 185, 129, 0.35) !important;
   }
 </style>
+<div id="tma-dock" style="position:fixed;bottom:14px;right:14px;z-index:9999;display:flex;gap:8px;background:#101827;border:1px solid #0ea5e9;padding:8px 12px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,0.7);font:12px sans-serif">
+  <button type="button" onclick="openTma('earth')" style="background:#0ea5e9;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:700">3D Earth &amp; MOTE™</button>
+  <button type="button" onclick="openTma('media')" style="background:#10b981;color:#fff;border:0;border-radius:999px;padding:6px 12px;font-weight:700">Audiobook &amp; Tracker</button>
+</div>
+<div id="tma-modal" style="display:none;position:fixed;inset:0;z-index:9998;background:rgba(6,10,18,0.96);overflow-y:auto;padding:14px;font:13px sans-serif;color:#f8fafc">
+  <div style="max-width:520px;margin:0 auto;background:#101827;border:1px solid #1e293b;border-top:3px solid #0ea5e9;border-radius:14px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong style="color:#38bdf8">THE MAD ALCHEMIST™ • PLANETARY &amp; MEDIA CONSOLE</strong>
+      <button type="button" onclick="closeTma()" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:4px 10px">Close</button>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+      <button type="button" onclick="setView('earth')" style="background:#0ea5e9;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px">1. 3D Earth &amp; Nature</button>
+      <button type="button" onclick="setView('mote')" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:8px;padding:6px 10px;font-size:12px">2. MOTE™ 3D Octa-Core</button>
+      <button type="button" onclick="setView('media')" style="background:#10b981;color:#fff;border:0;border-radius:8px;padding:6px 10px;font-size:12px">3. Audiobook &amp; Video</button>
+    </div>
+    <div id="tma-3d-box">
+      <div style="display:flex;gap:8px;margin-bottom:8px">
+        <button type="button" id="tma-synth" onclick="toggleSynth()" style="background:#1e293b;color:#38bdf8;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:12px">&#9654; AUMChronos™ Synth</button>
+        <button type="button" onclick="pulse()" style="background:#1e293b;color:#fbbf24;border:1px solid #334155;border-radius:8px;padding:5px 10px;font-size:12px">&#9889; Packet Pulse</button>
+      </div>
+      <canvas id="tma-cv" width="460" height="260" style="width:100%;height:240px;background:#060a12;border:1px solid #1e293b;border-radius:10px;touch-action:none"></canvas>
+      <div id="tma-tel" style="margin-top:8px;background:#060a12;border:1px solid #1e293b;border-radius:8px;padding:8px;font:11px monospace;color:#94a3b8;line-height:1.5"></div>
+    </div>
+    <div id="tma-media-box" style="display:none">
+      <input type="file" accept="audio/*,video/*" onchange="loadMedia(this)" style="width:100%;background:#060a12;color:#fff;border:1px solid #334155;border-radius:8px;padding:8px;margin-bottom:8px">
+      <video id="tma-vid" controls style="display:none;width:100%;max-height:190px;background:#000;border-radius:8px;margin-bottom:8px"></video>
+      <audio id="tma-aud" controls style="display:none;width:100%;margin-bottom:8px"></audio>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button type="button" onclick="spd(1)" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;padding:4px 8px">1x</button>
+        <button type="button" onclick="spd(1.25)" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;padding:4px 8px">1.25x</button>
+        <button type="button" onclick="spd(1.5)" style="background:#1e293b;color:#fff;border:1px solid #334155;border-radius:6px;padding:4px 8px">1.5x</button>
+        <button type="button" onclick="stamp()" style="background:#0ea5e9;color:#fff;border:0;border-radius:6px;padding:4px 10px">+ Stamp Note</button>
+      </div>
+      <div id="tma-log" style="background:#060a12;border:1px solid #1e293b;border-radius:8px;padding:8px;font:11px monospace;color:#34d399;max-height:110px;overflow-y:auto">Tracker Ready...</div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  let view='earth',rx=0.35,ry=0.5,drag=false,lx=0,ly=0,raf,ac,o1,o2,on=false,glow=0;
+  function aud(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}
+  function log(m){const b=document.getElementById('tma-log');if(b)b.innerHTML='<div>['+new Date().toLocaleTimeString()+'] '+m+'</div>'+b.innerHTML;}
+  window.pulse=function(){aud();glow=1;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(528,ac.currentTime);o.frequency.exponentialRampToValueAtTime(792,ac.currentTime+0.18);g.gain.setValueAtTime(0.09,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.25);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.26);log('Packet Pulse stamped');};
+  window.toggleSynth=function(){const b=document.getElementById('tma-synth');if(!on){aud();o1=ac.createOscillator();o2=ac.createOscillator();const g=ac.createGain();o1.frequency.value=136.1;o2.type='triangle';o2.frequency.value=272.2;g.gain.value=0.05;o1.connect(g);o2.connect(g);g.connect(ac.destination);o1.start();o2.start();on=true;b.textContent='⏸ Synth Active';log('AUMChronos™ 136.1 Hz engaged');}else{try{o1.stop();o2.stop();}catch(e){}on=false;b.textContent='▶ AUMChronos™ Synth';}};
+  window.loadMedia=function(i){const f=i.files&&i.files[0];if(!f)return;const u=URL.createObjectURL(f),v=document.getElementById('tma-vid'),a=document.getElementById('tma-aud');v.pause();a.pause();if(f.type.startsWith('video/')){a.style.display='none';v.style.display='block';v.src=u;v.play();}else{v.style.display='none';a.style.display='block';a.src=u;a.play();}log('Loaded: '+f.name);};
+  window.spd=function(s){document.getElementById('tma-vid').playbackRate=s;document.getElementById('tma-aud').playbackRate=s;log('Speed: '+s+'x');};
+  window.stamp=function(){const v=document.getElementById('tma-vid'),a=document.getElementById('tma-aud'),t=v.style.display!=='none'?v.currentTime:a.currentTime;log('Bookmark @ '+Math.floor(t/60)+':'+Math.floor(t%60).toString().padStart(2,'0'));pulse();};
+  window.openTma=function(t){document.getElementById('tma-modal').style.display='block';setView(t||'earth');loop();};
+  window.closeTma=function(){document.getElementById('tma-modal').style.display='none';cancelAnimationFrame(raf);};
+  window.setView=function(v){view=v;document.getElementById('tma-media-box').style.display=v==='media'?'block':'none';document.getElementById('tma-3d-box').style.display=v==='media'?'none':'block';const d=Math.floor((new Date()-new Date(new Date().getFullYear(),0,0))/86400000),dec=(23.44*Math.sin((2*Math.PI/365)*(d-81))).toFixed(2),el=(90-Math.abs(15.69-parseFloat(dec))).toFixed(2);document.getElementById('tma-tel').innerHTML=v==='earth'?'<b>EARTH PLANETARY TELEMETRY (GOA HUB 15.69°N)</b><br>Day '+d+'/365 • Solar Declination: '+dec+'° • Solar Noon Elevation: '+el+'°<br>Orbital Velocity: 29.78 km/s • Schumann Ref: 7.83 Hz':'<b>MOTE™ 8-NODE OCTA-CORE TOPOLOGY</b><br>Origin: Geoyantrix(T0) • Nodes #01 MoteGrid to #08 AUMChronos (Drag to rotate)';};
+  function loop(){const c=document.getElementById('tma-cv'),x=c.getContext('2d');c.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;};window.onpointerup=()=>drag=false;window.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-lx)*0.01;rx+=(e.clientY-ly)*0.01;lx=e.clientX;ly=e.clientY;};const nd=[['01 MoteGrid',1,0,0,'#10b981'],['02 AUMFulcrum',-1,0,0,'#38bdf8'],['03 AUMVector',0,1,0,'#38bdf8'],['04 Alchematrix',0.7,0.7,0,'#38bdf8'],['05 AUMPrism',0,-1,0,'#10b981'],['06 AUMVaulta',-0.7,-0.7,0,'#10b981'],['07 AUMKinetix',0,0,1,'#10b981'],['08 AUMChronos',0,0,-1,'#10b981']];function p(a,b,d,s){let cy=Math.cos(ry),sy=Math.sin(ry),x1=a*cy-d*sy,z1=d*cy+a*sy,cx=Math.cos(rx),sx=Math.sin(rx),y2=b*cx-z1*sx,z2=z1*cx+b*sx,k=s/(3.1+z2);return[c.width/2+x1*k,c.height/2+y2*k,z2];}function f(){if(!drag)ry+=0.006;if(glow>0)glow=Math.max(0,glow-0.03);x.clearRect(0,0,c.width,c.height);if(view==='earth'){x.strokeStyle=glow>0?'#34d399':'#0ea5e9';x.lineWidth=1.1;for(let la=-60;la<=60;la+=30){let r=Math.cos(la*Math.PI/180),y=Math.sin(la*Math.PI/180);x.beginPath();for(let lo=0;lo<=360;lo+=15){let q=p(r*Math.cos(lo*Math.PI/180),y,r*Math.sin(lo*Math.PI/180),230);lo===0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]);}x.stroke();}for(let lo=0;lo<180;lo+=30){x.beginPath();for(let la=0;la<=360;la+=15){let a=la*Math.PI/180,b=lo*Math.PI/180,q=p(Math.cos(a)*Math.cos(b),Math.sin(a),Math.cos(a)*Math.sin(b),230);la===0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]);}x.stroke();}let g=p(0.27,-0.27,0.92,230);if(g[2]<0.4){x.fillStyle='#fbbf24';x.beginPath();x.arc(g[0],g[1],5,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.font='11px monospace';x.fillText('IN-GOA-01',g[0]+8,g[1]+4);}}else{let pts=nd.map(n=>[...p(n[1],n[2],n[3],210),n[0],n[4]]);x.strokeStyle='#1e3a5f';for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){x.beginPath();x.moveTo(pts[i][0],pts[i][1]);x.lineTo(pts[j][0],pts[j][1]);x.stroke();}let o=p(0,0,0,210);x.fillStyle='#fbbf24';x.beginPath();x.arc(o[0],o[1],5,0,Math.PI*2);x.fill();x.fillStyle='#fff';x.font='11px sans-serif';x.fillText('Geoyantrix(T0)',o[0]+7,o[1]+3);pts.forEach(q=>{x.fillStyle=q[4];x.beginPath();x.arc(q[0],q[1],4.5,0,Math.PI*2);x.fill();x.fillStyle='#e2e8f0';x.fillText(q[3],q[0]+7,q[1]+4);});}raf=requestAnimationFrame(f);}f();}
+})();
+</script>
