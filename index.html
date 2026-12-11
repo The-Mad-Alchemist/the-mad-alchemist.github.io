@@ -756,34 +756,83 @@ function verifySerial() {
   :root{--bg:#050706!important;--surface:#0d120f!important;--surface-2:#030504!important;--gold:#10b981!important;--gold-light:#34d399!important;--green:#10b981!important;--crimson:#e11d48!important;--text:#f8fafc!important;--muted:#9ca3af!important;--border:#1f2d25!important}
   body{background:radial-gradient(circle at top,#14080c 0%,#050706 55%)!important;color:#f8fafc!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
   header,.card,.panel,.box,section,form{background:#0d120f!important;border:1px solid #1f2d25!important;border-top:2px solid #e11d48!important;border-radius:12px!important}
-  h1,h2{color:#f8fafc!important}
-  h3,.accent{color:#10b981!important}
+  h1,h2{color:#f8fafc!important}h3,.accent{color:#10b981!important}
   input,select,textarea{background:#030504!important;color:#fff!important;border:1px solid #26382e!important;border-radius:8px!important}
-  input:focus,select:focus,textarea:focus{border-color:#e11d48!important;outline:none!important}
-  button,.btn{background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff!important;border:none!important;border-radius:8px!important;font-weight:700!important}
-  button.secondary,.btn-secondary{background:#e11d48!important;color:#fff!important}
-  a[href*="wa.me"],[id*="whatsapp" i]{background:linear-gradient(135deg,#10b981,#047857)!important;color:#fff!important;border:1px solid #34d399!important}
+  button,.btn{background:#10b981!important;color:#fff!important;border:none!important;border-radius:8px!important;font-weight:700!important}
+  a[href*="wa.me"],[id*="whatsapp" i]{background:#10b981!important;color:#fff!important}
 </style>
-<div id="tma-globe-card" style="max-width:680px;margin:14px auto;background:#0d120f;border:1px solid #1f2d25;border-top:3px solid #e11d48;border-radius:14px;padding:16px;font-family:sans-serif">
-  <div style="color:#10b981;font-size:17px;font-weight:700;margin-bottom:10px">The Mad Alchemist™ 3D Ecosystem Globe (Drag to Rotate)</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-    <button type="button" id="tma-sbtn" onclick="tmaSynth()" style="background:#141d18!important;color:#34d399!important;border:1px solid #10b981!important;padding:7px 12px;border-radius:8px">&#9654; AUMChronos™ Synth</button>
-    <button type="button" onclick="tmaPulse()" style="background:#e11d48!important;color:#fff!important;border:none!important;padding:7px 12px;border-radius:8px">&#9889; Crimson Pulse</button>
+<div id="tma-hub" style="max-width:680px;margin:14px auto;background:#0d120f;border:1px solid #1f2d25;border-top:3px solid #e11d48;border-radius:14px;padding:16px;font-family:sans-serif">
+  <div style="color:#10b981;font-size:17px;font-weight:700;margin-bottom:8px">The Mad Alchemist™ • 3D Globe &amp; Voice/Video Process Tracker</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+    <button type="button" id="tma-vbtn" onclick="tmaVoiceGuide()" style="background:#10b981!important;color:#fff!important;padding:7px 12px;border-radius:8px">&#128266; Start Voice Guide</button>
+    <button type="button" onclick="tmaNextStep()" style="background:#e11d48!important;color:#fff!important;padding:7px 12px;border-radius:8px">&#9654; Next Process Step</button>
   </div>
-  <canvas id="tma-gcv" width="520" height="320" style="width:100%;height:290px;background:#030504;border:1px solid #1f2d25;border-radius:10px;touch-action:none"></canvas>
+  <div id="tma-steps" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px;font-size:11px;text-align:center">
+    <div id="st-0" style="background:#10b981;color:#000;font-weight:700;padding:6px;border-radius:6px">1. 3D Globe</div>
+    <div id="st-1" style="background:#141d18;color:#9ca3af;padding:6px;border-radius:6px">2. Select Service</div>
+    <div id="st-2" style="background:#141d18;color:#9ca3af;padding:6px;border-radius:6px">3. Verify Intake</div>
+    <div id="st-3" style="background:#141d18;color:#9ca3af;padding:6px;border-radius:6px">4. WhatsApp Send</div>
+  </div>
+  <canvas id="tma-gcv" width="520" height="280" style="width:100%;height:260px;background:#030504;border:1px solid #1f2d25;border-radius:10px;touch-action:none;margin-bottom:10px"></canvas>
+  <div style="background:#030504;border:1px solid #1f2d25;border-radius:10px;padding:10px">
+    <div style="color:#34d399;font-size:12px;font-weight:700;margin-bottom:6px">ATTACH VOICE NOTE OR WALKTHROUGH VIDEO (OPTIONAL)</div>
+    <input type="file" accept="audio/*,video/*" onchange="tmaLoadAV(this)" style="width:100%;font-size:12px;margin-bottom:6px">
+    <video id="tma-vid" controls style="display:none;width:100%;max-height:190px;border-radius:8px"></video>
+    <audio id="tma-aud" controls style="display:none;width:100%"></audio>
+    <div id="tma-status" style="font:11px monospace;color:#9ca3af;margin-top:6px">Step 1 Active: Inspecting The Mad Alchemist™ 3D Ecosystem Globe.</div>
+  </div>
 </div>
 <script>
 (function(){
-  const card=document.getElementById('tma-globe-card');
-  if(card&&document.body.firstChild)document.body.insertBefore(card,document.body.firstChild);
+  const hub=document.getElementById('tma-hub');
+  if(hub&&document.body.firstChild)document.body.insertBefore(hub,document.body.firstChild);
   const c=document.getElementById('tma-gcv'),x=c.getContext('2d');
-  let rx=0.32,ry=0.4,drag=false,lx=0,ly=0,ac,o1,o2,on=false,glow=0;
+  let rx=0.32,ry=0.4,drag=false,lx=0,ly=0,step=0;
+  const scripts=[
+    "Step 1. Welcome to The Mad Alchemist Ecosystem Globe. Drag the 3D globe to inspect Brokerage Killers, Goblet of Empire, MOTE Core, and our regional hubs.",
+    "Step 2. Choose your product or registry enrollment service from the directory below.",
+    "Step 3. Enter your details in the mandatory verification form. All validation runs securely on your device.",
+    "Step 4. Tap Send Directly via WhatsApp to dispatch your verified intake slip to our Registry desk."
+  ];
+  function highlightStep(s){
+    step=s%4;
+    for(let i=0;i<4;i++){
+      const el=document.getElementById('st-'+i);
+      el.style.background=i===step?'#10b981':(i<step?'#e11d48':'#141d18');
+      el.style.color=i<=step?'#fff':'#9ca3af';
+    }
+    document.getElementById('tma-status').textContent=scripts[step];
+  }
+  window.tmaVoiceGuide=function(){
+    highlightStep(step);
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(scripts[step]);
+      u.rate=0.98;
+      u.onend=function(){if(step<3){highlightStep(step+1);tmaVoiceGuide();}};
+      window.speechSynthesis.speak(u);
+    }
+  };
+  window.tmaNextStep=function(){
+    highlightStep(step+1);
+    if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(scripts[step]);
+      window.speechSynthesis.speak(u);
+    }
+  };
+  window.tmaLoadAV=function(inp){
+    const f=inp.files&&inp.files[0];if(!f)return;
+    const u=URL.createObjectURL(f),v=document.getElementById('tma-vid'),a=document.getElementById('tma-aud');
+    v.pause();a.pause();
+    if(f.type.startsWith('video/')){a.style.display='none';v.style.display='block';v.src=u;v.play();}
+    else{v.style.display='none';a.style.display='block';a.src=u;a.play();}
+    document.getElementById('tma-status').textContent='Playing media walkthrough: '+f.name;
+  };
+  document.addEventListener('input',()=>highlightStep(2));
   c.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;};
   window.onpointerup=()=>drag=false;
   window.onpointermove=e=>{if(!drag)return;ry+=(e.clientX-lx)*0.01;rx+=(e.clientY-ly)*0.01;lx=e.clientX;ly=e.clientY;};
-  function aud(){if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();}
-  window.tmaPulse=function(){aud();glow=1;const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(528,ac.currentTime);o.frequency.exponentialRampToValueAtTime(792,ac.currentTime+0.18);g.gain.setValueAtTime(0.09,ac.currentTime);g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+0.25);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+0.26);};
-  window.tmaSynth=function(){const b=document.getElementById('tma-sbtn');if(!on){aud();o1=ac.createOscillator();o2=ac.createOscillator();const g=ac.createGain();o1.frequency.value=136.1;o2.type='triangle';o2.frequency.value=272.2;g.gain.value=0.05;o1.connect(g);o2.connect(g);g.connect(ac.destination);o1.start();o2.start();on=true;b.textContent='⏸ Synth Active';}else{try{o1.stop();o2.stop();}catch(e){}on=false;b.textContent='▶ AUMChronos™ Synth';}};
   const items=[
     ['01 BrokerageKillers.com',1.05,0.2,0.3,'#10b981'],
     ['02 Goblet of Empire™',-1.05,0.25,-0.2,'#e11d48'],
@@ -794,20 +843,20 @@ function verifySerial() {
     ['07 Mumbai • BLR • HYD',0.6,0.5,-0.8,'#e11d48'],
     ['08 London Global Node',-0.6,-0.5,-0.8,'#10b981']
   ];
-  function p(a,b,d){let cy=Math.cos(ry),sy=Math.sin(ry),x1=a*cy-d*sy,z1=d*cy+a*sy,cx=Math.cos(rx),sx=Math.sin(rx),y2=b*cx-z1*sx,z2=z1*cx+b*sx,k=260/(3.2+z2);return[c.width/2+x1*k,c.height/2+y2*k,z2];}
+  function p(a,b,d){let cy=Math.cos(ry),sy=Math.sin(ry),x1=a*cy-d*sy,z1=d*cy+a*sy,cx=Math.cos(rx),sx=Math.sin(rx),y2=b*cx-z1*sx,z2=z1*cx+b*sx,k=240/(3.2+z2);return[c.width/2+x1*k,c.height/2+y2*k];}
   function draw(){
-    if(!drag)ry+=0.005;if(glow>0)glow=Math.max(0,glow-0.03);
+    if(!drag)ry+=0.005;
     x.clearRect(0,0,c.width,c.height);
-    x.strokeStyle=glow>0?'#e11d48':'rgba(16,185,129,0.28)';x.lineWidth=1;
+    x.strokeStyle='rgba(16,185,129,0.28)';x.lineWidth=1;
     for(let la=-60;la<=60;la+=30){let r=Math.cos(la*Math.PI/180)*0.85,y=Math.sin(la*Math.PI/180)*0.85;x.beginPath();for(let lo=0;lo<=360;lo+=15){let q=p(r*Math.cos(lo*Math.PI/180),y,r*Math.sin(lo*Math.PI/180));lo===0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]);}x.stroke();}
     for(let lo=0;lo<180;lo+=30){x.beginPath();for(let la=0;la<=360;la+=15){let a=la*Math.PI/180,b=lo*Math.PI/180,q=p(Math.cos(a)*Math.cos(b)*0.85,Math.sin(a)*0.85,Math.cos(a)*Math.sin(b)*0.85);la===0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]);}x.stroke();}
     const pts=items.map(n=>[...p(n[1],n[2],n[3]),n[0],n[4]]);
     const o=p(0,0,0);
-    x.strokeStyle='rgba(225,29,72,0.4)';x.lineWidth=1.2;
+    x.strokeStyle='rgba(225,29,72,0.45)';x.lineWidth=1.2;
     pts.forEach(q=>{x.beginPath();x.moveTo(o[0],o[1]);x.lineTo(q[0],q[1]);x.stroke();});
     x.fillStyle='#fbbf24';x.beginPath();x.arc(o[0],o[1],6,0,Math.PI*2);x.fill();
     x.fillStyle='#f8fafc';x.font='bold 12px sans-serif';x.fillText('The Mad Alchemist™ (T0)',o[0]+9,o[1]+4);
-    pts.forEach(q=>{x.fillStyle=q[4];x.beginPath();x.arc(q[0],q[1],5,0,Math.PI*2);x.fill();x.fillStyle='#f1f5f9';x.font='11px sans-serif';x.fillText(q[3],q[0]+8,q[1]+4);});
+    pts.forEach((q,idx)=>{x.fillStyle=idx===step?'#fbbf24':q[4];x.beginPath();x.arc(q[0],q[1],idx===step?7:5,0,Math.PI*2);x.fill();x.fillStyle='#f1f5f9';x.font='11px sans-serif';x.fillText(q[3],q[0]+8,q[1]+4);});
     requestAnimationFrame(draw);
   }
   draw();
