@@ -753,21 +753,24 @@ function verifySerial() {
 </body>
 </html>
 <style>
-  :root{--bg:#090e17!important;--surface:#111927!important;--surface-2:#070b12!important;--gold:#0ea5e9!important;--gold-light:#38bdf8!important;--green:#10b981!important;--text:#f1f5f9!important;--muted:#94a3b8!important;--border:#1e293b!important}
-  body{background:#090e17!important;color:#f1f5f9!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
-  header,.card,.panel,.box,section,form{background:#111927!important;border:1px solid #1e293b!important;border-radius:12px!important}
-  h1,h2,h3,.accent{color:#38bdf8!important}
-  input,select,textarea{background:#070b12!important;color:#fff!important;border:1px solid #283548!important;border-radius:8px!important}
-  button,.btn{background:#0ea5e9!important;color:#fff!important;border:none!important;border-radius:8px!important;font-weight:600!important}
-  a[href*="wa.me"],[id*="whatsapp" i]{background:#10b981!important;color:#fff!important}
+  :root{--bg:#050706!important;--surface:#0d120f!important;--surface-2:#030504!important;--gold:#10b981!important;--gold-light:#34d399!important;--green:#10b981!important;--crimson:#e11d48!important;--text:#f8fafc!important;--muted:#9ca3af!important;--border:#1f2d25!important}
+  body{background:radial-gradient(circle at top,#14080c 0%,#050706 55%)!important;color:#f8fafc!important;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important}
+  header,.card,.panel,.box,section,form{background:#0d120f!important;border:1px solid #1f2d25!important;border-top:2px solid #e11d48!important;border-radius:12px!important}
+  h1,h2{color:#f8fafc!important}
+  h3,.accent{color:#10b981!important}
+  input,select,textarea{background:#030504!important;color:#fff!important;border:1px solid #26382e!important;border-radius:8px!important}
+  input:focus,select:focus,textarea:focus{border-color:#e11d48!important;outline:none!important}
+  button,.btn{background:linear-gradient(135deg,#10b981,#059669)!important;color:#fff!important;border:none!important;border-radius:8px!important;font-weight:700!important}
+  button.secondary,.btn-secondary{background:#e11d48!important;color:#fff!important}
+  a[href*="wa.me"],[id*="whatsapp" i]{background:linear-gradient(135deg,#10b981,#047857)!important;color:#fff!important;border:1px solid #34d399!important}
 </style>
-<div id="tma-globe-card" style="max-width:680px;margin:14px auto;background:#111927;border:1px solid #1e293b;border-radius:14px;padding:16px;font-family:sans-serif">
-  <div style="color:#38bdf8;font-size:17px;font-weight:700;margin-bottom:10px">The Mad Alchemist™ 3D Ecosystem Globe (Drag to Rotate)</div>
+<div id="tma-globe-card" style="max-width:680px;margin:14px auto;background:#0d120f;border:1px solid #1f2d25;border-top:3px solid #e11d48;border-radius:14px;padding:16px;font-family:sans-serif">
+  <div style="color:#10b981;font-size:17px;font-weight:700;margin-bottom:10px">The Mad Alchemist™ 3D Ecosystem Globe (Drag to Rotate)</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
-    <button type="button" id="tma-sbtn" onclick="tmaSynth()" style="background:#182336!important;color:#38bdf8!important;border:1px solid #2a3950!important;padding:7px 12px;border-radius:8px">&#9654; AUMChronos™ Synth</button>
-    <button type="button" onclick="tmaPulse()" style="background:#182336!important;color:#fbbf24!important;border:1px solid #2a3950!important;padding:7px 12px;border-radius:8px">&#9889; Packet Pulse</button>
+    <button type="button" id="tma-sbtn" onclick="tmaSynth()" style="background:#141d18!important;color:#34d399!important;border:1px solid #10b981!important;padding:7px 12px;border-radius:8px">&#9654; AUMChronos™ Synth</button>
+    <button type="button" onclick="tmaPulse()" style="background:#e11d48!important;color:#fff!important;border:none!important;padding:7px 12px;border-radius:8px">&#9889; Crimson Pulse</button>
   </div>
-  <canvas id="tma-gcv" width="520" height="320" style="width:100%;height:290px;background:#070b12;border:1px solid #1e293b;border-radius:10px;touch-action:none"></canvas>
+  <canvas id="tma-gcv" width="520" height="320" style="width:100%;height:290px;background:#030504;border:1px solid #1f2d25;border-radius:10px;touch-action:none"></canvas>
 </div>
 <script>
 (function(){
@@ -783,28 +786,28 @@ function verifySerial() {
   window.tmaSynth=function(){const b=document.getElementById('tma-sbtn');if(!on){aud();o1=ac.createOscillator();o2=ac.createOscillator();const g=ac.createGain();o1.frequency.value=136.1;o2.type='triangle';o2.frequency.value=272.2;g.gain.value=0.05;o1.connect(g);o2.connect(g);g.connect(ac.destination);o1.start();o2.start();on=true;b.textContent='⏸ Synth Active';}else{try{o1.stop();o2.stop();}catch(e){}on=false;b.textContent='▶ AUMChronos™ Synth';}};
   const items=[
     ['01 BrokerageKillers.com',1.05,0.2,0.3,'#10b981'],
-    ['02 Goblet of Empire™',-1.05,0.25,-0.2,'#38bdf8'],
+    ['02 Goblet of Empire™',-1.05,0.25,-0.2,'#e11d48'],
     ['03 MOTE™ Octa-Core',0.3,1.05,-0.3,'#10b981'],
-    ['04 Edge OS & Software',-0.3,-1.05,0.3,'#38bdf8'],
+    ['04 Edge OS & Software',-0.3,-1.05,0.3,'#e11d48'],
     ['05 Hardware & Infra',0.75,-0.65,0.5,'#10b981'],
     ['06 Arambol-Goa Hub',-0.75,0.65,0.5,'#10b981'],
-    ['07 Mumbai • BLR • HYD',0.6,0.5,-0.8,'#38bdf8'],
+    ['07 Mumbai • BLR • HYD',0.6,0.5,-0.8,'#e11d48'],
     ['08 London Global Node',-0.6,-0.5,-0.8,'#10b981']
   ];
   function p(a,b,d){let cy=Math.cos(ry),sy=Math.sin(ry),x1=a*cy-d*sy,z1=d*cy+a*sy,cx=Math.cos(rx),sx=Math.sin(rx),y2=b*cx-z1*sx,z2=z1*cx+b*sx,k=260/(3.2+z2);return[c.width/2+x1*k,c.height/2+y2*k,z2];}
   function draw(){
     if(!drag)ry+=0.005;if(glow>0)glow=Math.max(0,glow-0.03);
     x.clearRect(0,0,c.width,c.height);
-    x.strokeStyle=glow>0?'#34d399':'rgba(14,165,233,0.28)';x.lineWidth=1;
+    x.strokeStyle=glow>0?'#e11d48':'rgba(16,185,129,0.28)';x.lineWidth=1;
     for(let la=-60;la<=60;la+=30){let r=Math.cos(la*Math.PI/180)*0.85,y=Math.sin(la*Math.PI/180)*0.85;x.beginPath();for(let lo=0;lo<=360;lo+=15){let q=p(r*Math.cos(lo*Math.PI/180),y,r*Math.sin(lo*Math.PI/180));lo===0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]);}x.stroke();}
     for(let lo=0;lo<180;lo+=30){x.beginPath();for(let la=0;la<=360;la+=15){let a=la*Math.PI/180,b=lo*Math.PI/180,q=p(Math.cos(a)*Math.cos(b)*0.85,Math.sin(a)*0.85,Math.cos(a)*Math.sin(b)*0.85);la===0?x.moveTo(q[0],q[1]):x.lineTo(q[0],q[1]);}x.stroke();}
     const pts=items.map(n=>[...p(n[1],n[2],n[3]),n[0],n[4]]);
     const o=p(0,0,0);
-    x.strokeStyle='rgba(56,189,248,0.35)';x.lineWidth=1.2;
+    x.strokeStyle='rgba(225,29,72,0.4)';x.lineWidth=1.2;
     pts.forEach(q=>{x.beginPath();x.moveTo(o[0],o[1]);x.lineTo(q[0],q[1]);x.stroke();});
     x.fillStyle='#fbbf24';x.beginPath();x.arc(o[0],o[1],6,0,Math.PI*2);x.fill();
     x.fillStyle='#f8fafc';x.font='bold 12px sans-serif';x.fillText('The Mad Alchemist™ (T0)',o[0]+9,o[1]+4);
-    pts.forEach(q=>{x.fillStyle=q[4];x.beginPath();x.arc(q[0],q[1],5,0,Math.PI*2);x.fill();x.fillStyle='#e2e8f0';x.font='11px sans-serif';x.fillText(q[3],q[0]+8,q[1]+4);});
+    pts.forEach(q=>{x.fillStyle=q[4];x.beginPath();x.arc(q[0],q[1],5,0,Math.PI*2);x.fill();x.fillStyle='#f1f5f9';x.font='11px sans-serif';x.fillText(q[3],q[0]+8,q[1]+4);});
     requestAnimationFrame(draw);
   }
   draw();
