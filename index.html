@@ -228,6 +228,39 @@
     display: none;
   }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://github.io",
+      "name": "The Mad Alchemist™",
+      "url": "https://github.io",
+      "subOrganization": { "@id": "https://brokeragekillers.com" },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Arambol, North Goa, India"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brokeragekillers.com",
+      "name": "brokeragekillers.com™ Zero-Brokerage SaaS Utility",
+      "url": "https://brokeragekillers.com",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web (Zero-Server Static Edge)",
+      "provider": { "@id": "https://github.io" },
+      "offers": {
+        "@type": "Offer",
+        "price": "3000",
+        "priceCurrency": "INR",
+        "description": "Flat software utility fee per side for direct property, villa, and commercial lease connections in Goa. Zero brokerage commission."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -748,6 +781,124 @@ function verifySerial() {
   const band = num <= 8 ? 'Founding Venue / Anchor Tier (001–008)' : (num <= 100 ? '100 Goblet Founding Wave Allocation (009–100)' : 'BAX #108 Sovereign Reserve Allocation (101–108)');
   out.className = 'verify-result ok';
   out.innerHTML = `<strong>Valid Registry Serial Format: MTX-GOA-${padded}</strong><br>Allocation Band: ${band}.<br><span style="font-size:0.8rem;color:#a8a2b2;">Official card issuance &amp; QR verification are controlled exclusively by the Founder Registry.</span>`;
+}
+</script>
+<!-- BROKERAGE KILLERS™ ZERO-BROKERAGE DESK INTEGRATION -->
+<section id="brokerage-killers-desk" style="max-width:960px;margin:2.5rem auto;padding:1.75rem;border:1px solid #334155;border-radius:12px;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;border-bottom:1px solid #1e293b;padding-bottom:1rem;margin-bottom:1.25rem;">
+    <div>
+      <span style="font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;color:#38bdf8;font-weight:700;">The Mad Alchemist™ PropTech Utility • Arambol &amp; North Goa</span>
+      <h2 style="margin:0.25rem 0 0;font-size:1.5rem;color:#ffffff;">brokeragekillers.com™ — Direct Owner &amp; Venue Desk</h2>
+    </div>
+    <span style="background:#1e293b;border:1px solid #38bdf8;color:#38bdf8;padding:0.35rem 0.75rem;border-radius:999px;font-size:0.8rem;font-weight:600;">₹3,000 Flat SaaS Fee / Side • 0% Brokerage</span>
+  </div>
+
+  <p style="font-size:0.92rem;color:#cbd5e1;line-height:1.5;margin-bottom:1.25rem;">
+    Bypass traditional 2%–10% Goa real estate commissions. Generate a client-side cryptographic <strong>Schemetrix™ REQ-____</strong> parity receipt for long-term villas, commercial bazar spaces, or land inquiries, and connect directly via the Registry Desk.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0.9rem;margin-bottom:1rem;">
+    <div>
+      <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:0.3rem;">Asset / Lease Category *</label>
+      <select id="bk-category" style="width:100%;padding:0.6rem;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;">
+        <option value="Residential Villa / House">Residential Villa / House (Goa)</option>
+        <option value="Commercial Venue / Cafe Space">Commercial Venue / Cafe Space</option>
+        <option value="Land / Plot Direct Inquiry">Land / Plot Direct Inquiry</option>
+        <option value="Goblet Partner Venue Lease">Goblet Partner Venue Lease</option>
+      </select>
+    </div>
+    <div>
+      <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:0.3rem;">Locality (Arambol / Morjim / Ashwem / Siolim) *</label>
+      <input id="bk-locality" type="text" placeholder="e.g., Arambol Beach Road" style="width:100%;padding:0.6rem;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box;">
+    </div>
+    <div>
+      <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:0.3rem;">Estimated Deal / Annual Lease Value (₹) *</label>
+      <input id="bk-value" type="number" placeholder="e.g., 600000" style="width:100%;padding:0.6rem;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box;">
+    </div>
+    <div>
+      <label style="display:block;font-size:0.8rem;color:#94a3b8;margin-bottom:0.3rem;">Role &amp; MTX Serial (Optional)</label>
+      <input id="bk-role" type="text" placeholder="Owner / Tenant • MTX-GOA-___" style="width:100%;padding:0.6rem;border-radius:6px;border:1px solid #334155;background:#1e293b;color:#fff;box-sizing:border-box;">
+    </div>
+  </div>
+
+  <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;margin-top:1rem;">
+    <button type="button" onclick="runBrokerageKillersEdge()" style="background:#38bdf8;color:#0f172a;font-weight:700;border:none;padding:0.7rem 1.2rem;border-radius:6px;cursor:pointer;">
+      Generate Schemetrix™ REQ Receipt &amp; Route to WhatsApp
+    </button>
+    <a href="https://brokeragekillers.com" target="_blank" rel="noopener" style="color:#38bdf8;font-size:0.88rem;text-decoration:underline;">
+      Open Standalone brokeragekillers.com™ Portal ↗
+    </a>
+  </div>
+
+  <div id="bk-output" style="display:none;margin-top:1rem;padding:0.9rem;border-radius:8px;background:#020617;border:1px solid #38bdf8;font-family:monospace;font-size:0.82rem;color:#e2e8f0;"></div>
+
+  <p style="margin-top:1rem;margin-bottom:0;font-size:0.75rem;color:#64748b;">
+    <strong>IT Act, 2000 &amp; Zero-Custody Disclosure:</strong> brokeragekillers.com™ operates strictly as a zero-server software utility charging a flat ₹3,000 SaaS fee per side. Zero brokerage commission is charged and no client settlement funds are held in custody.
+  </p>
+</section>
+
+<script>
+const SchemetrixUnified = (() => {
+  const FLAT_FEE_INR = 3000;
+  const MIN_MARGIN_PARITY = 0.25;
+
+  async function sha256Hex(str) {
+    const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+  }
+
+  async function mintReceipt({ category, locality, assetValueINR, role }) {
+    const netSavingsVsTraditional = Math.max(0, (assetValueINR * 0.08) - FLAT_FEE_INR);
+    const marginRatio = assetValueINR > 0 ? (assetValueINR - FLAT_FEE_INR) / assetValueINR : 0;
+    const parityPass = marginRatio >= MIN_MARGIN_PARITY;
+    const timestamp = new Date().toISOString();
+    const nonce = crypto.getRandomValues(new Uint32Array(1))[0].toString(16);
+    const canonical = `BK-GOA|${category}|${locality}|${assetValueINR}|${FLAT_FEE_INR}|${parityPass}|${nonce}|${timestamp}`;
+    const digest = await sha256Hex(canonical);
+    return {
+      receiptId: `REQ-${digest.slice(0, 12).toUpperCase()}`,
+      parityPass,
+      flatFeeINR: FLAT_FEE_INR,
+      estimatedBrokerageSavedINR: Math.round(netSavingsVsTraditional),
+      timestamp
+    };
+  }
+
+  return { mintReceipt };
+})();
+
+async function runBrokerageKillersEdge() {
+  const category = document.getElementById('bk-category').value;
+  const locality = document.getElementById('bk-locality').value.trim();
+  const assetValueINR = Number(document.getElementById('bk-value').value);
+  const role = document.getElementById('bk-role').value.trim() || 'Direct Participant';
+  const out = document.getElementById('bk-output');
+
+  if (!locality || !assetValueINR || assetValueINR < 5000) {
+    out.style.display = 'block';
+    out.innerHTML = '⚠️ Please enter a valid Goa locality and deal/lease value (minimum ₹5,000) to compute Schemetrix™ parity.';
+    return;
+  }
+
+  const receipt = await SchemetrixUnified.mintReceipt({ category, locality, assetValueINR, role });
+  const slip = [
+    `*BROKERAGE KILLERS™ × THE MAD ALCHEMIST™*`,
+    `Receipt ID: ${receipt.receiptId}`,
+    `BAX Parity: ${receipt.parityPass ? 'PASS (≥25%)' : 'REVIEW'}`,
+    `Category: ${category}`,
+    `Locality: ${locality}`,
+    `Declared Value: ₹${assetValueINR.toLocaleString('en-IN')}`,
+    `Platform Fee: ₹3,000 Flat SaaS Utility (0% Brokerage)`,
+    `Est. Commission Saved: ₹${receipt.estimatedBrokerageSavedINR.toLocaleString('en-IN')}`,
+    `Role / MTX ID: ${role}`,
+    `Timestamp: ${receipt.timestamp}`
+  ].join('\n');
+
+  out.style.display = 'block';
+  out.innerHTML = `✅ <strong>Schemetrix™ Receipt Minted:</strong> ${receipt.receiptId} | Est. Brokerage Saved: ₹${receipt.estimatedBrokerageSavedINR.toLocaleString('en-IN')}<br><span style="color:#94a3b8;">Opening WhatsApp Registry Desk...</span>`;
+
+  const waUrl = `https://wa.me{encodeURIComponent(slip)}`;
+  window.open(waUrl, '_blank', 'noopener');
 }
 </script>
 </body>
