@@ -1058,6 +1058,77 @@ function verifySerial() {
     navList.style.border = '1px solid var(--line)';
   });
 </script>
+
+<!-- GOBLET 5-LANGUAGE SWITCHER (EN / RU / FR / ZH / TH) -->
+<style>
+#goblet-lang-bar{position:fixed;top:12px;right:12px;z-index:99999;display:flex;gap:4px;background:rgba(15,15,20,0.92);border:1px solid rgba(212,175,55,0.45);padding:5px 8px;border-radius:999px;backdrop-filter:blur(8px);box-shadow:0 4px 18px rgba(0,0,0,0.45);font-family:system-ui,-apple-system,sans-serif}
+#goblet-lang-bar button{background:transparent;border:none;color:#d4d4d8;font-size:11px;font-weight:700;padding:4px 8px;border-radius:999px;cursor:pointer;letter-spacing:.5px;transition:all .2s}
+#goblet-lang-bar button.active{background:#d4af37;color:#09090b}
+#goblet-lang-bar button:hover:not(.active){color:#fff;background:rgba(255,255,255,0.1)}
+</style>
+<div id="goblet-lang-bar" aria-label="Language Switcher">
+  <button data-lang="en" class="active">EN</button>
+  <button data-lang="ru">RU</button>
+  <button data-lang="fr">FR</button>
+  <button data-lang="zh">ZH</button>
+  <button data-lang="th">TH</button>
+</div>
+<script>
+(function(){
+  const DICT = {
+    "Track 01 • Founding Venue Trial": {ru:"Трек 01 • Пробный доступ для площадок",fr:"Parcours 01 • Essai Lieu Fondateur",zh:"轨道 01 • 创始场地试用",th:"แทร็ก 01 • ทดลองใช้สถานที่ผู้ก่อตั้ง"},
+    "Founding Venue Partner": {ru:"Партнер-основатель площадки",fr:"Partenaire Lieu Fondateur",zh:"创始场地合作伙伴",th:"พันธมิตรสถานที่ผู้ก่อตั้ง"},
+    "/ 6-Month Founding Trial": {ru:"/ 6-месячный пробный период",fr:"/ Essai Fondateur de 6 mois",zh:"/ 6个月创始试用期",th:"/ ทดลองใช้ผู้ก่อตั้ง 6 เดือน"},
+    "Direct member footfall & curated event hosting priority.": {ru:"Прямой поток участников и приоритет проведения мероприятий.",fr:"Afflux direct de membres et priorité d'accueil d'événements.",zh:"直接会员客流及精选活动优先举办权。",th:"ยอดผู้เข้าใช้บริการโดยตรงและสิทธิ์จัดงานพิเศษก่อนใคร"},
+    "Apply for Venue Onboarding": {ru:"Подать заявку на подключение площадки",fr:"Postuler pour l'intégration du lieu",zh:"申请场地入驻",th:"สมัครเข้าร่วมเป็นสถานที่พันธมิตร"},
+    "Track 02 • 100 Goblet Founding Wave": {ru:"Трек 02 • Первая волна 100 Goblet",fr:"Parcours 02 • Vague Fondatrice 100 Goblet",zh:"轨道 02 • 100 创始浪潮",th:"แทร็ก 02 • คลื่นผู้ก่อตั้ง 100 Goblet"},
+    "Founding Goblet Member": {ru:"Участник-основатель Goblet",fr:"Membre Fondateur Goblet",zh:"Goblet 创始会员",th:"สมาชิกผู้ก่อตั้ง Goblet"},
+    "+ 18% GST (₹18,585 Total)": {ru:"+ 18% НДС (Всего ₹18,585)",fr:"+ 18% TVA (Total ₹18,585)",zh:"+ 18% 消费税 (总计 ₹18,585)",th:"+ ภาษี 18% (รวม ₹18,585)"},
+    "Strictly capped at 100 Founding Goblet Wave seats.": {ru:"Строго ограничено 100 местами первой волны Goblet.",fr:"Strictement limité à 100 places Vague Fondatrice.",zh:"严格限量 100 个创始浪潮席位。",th:"จำกัดเพียง 100 ที่นั่งสำหรับคลื่นผู้ก่อตั้งเท่านั้น"},
+    "Apply for Founding Wave": {ru:"Подать заявку в первую волну",fr:"Postuler pour la Vague Fondatrice",zh:"申请创始浪潮席位",th:"สมัครเข้าร่วมคลื่นผู้ก่อตั้ง"},
+    "Guest Access": {ru:"Гостевой доступ",fr:"Accès Invité",zh:"访客通行",th:"สิทธิ์สำหรับแขก"},
+    "VIP Guest Pass": {ru:"VIP гостевой пропуск",fr:"Pass Invité VIP",zh:"VIP 访客通行证",th:"บัตรผ่านแขก VIP"},
+    "/ Curated Entry Pass": {ru:"/ Кураторский входной билет",fr:"/ Pass d'entrée organisé",zh:"/ 精选入场通行证",th:"/ บัตรเข้างานคัดสรรพิเศษ"},
+    "Includes welcome goblet reception & bazar lounge access.": {ru:"Включает приветственный прием и доступ в лаунж-зону.",fr:"Inclut réception de bienvenue et accès au salon bazar.",zh:"包含欢迎酒会及集市休息室通行权。",th:"รวมเครื่องดื่มต้อนรับและสิทธิ์เข้าใช้บาซาร์เลานจ์"},
+    "Apply for VIP Guest Pass": {ru:"Оформить VIP-пропуск",fr:"Demander un Pass Invité VIP",zh:"申请 VIP 访客通行证",th:"สมัครรับบัตรผ่านแขก VIP"},
+    "Adult Cohorts & 1-on-1 Guidance": {ru:"Взрослые группы и личное наставничество",fr:"Cohortes Adultes et Accompagnement 1-à-1",zh:"成人社群与一对一指导",th:"กลุ่มผู้ใหญ่และการดูแลแบบตัวต่อตัว"},
+    "Adult Cohort • Tier I": {ru:"Взрослая группа • Уровень I",fr:"Cohorte Adulte • Niveau I",zh:"成人社群 • 第一阶段",th:"กลุ่มผู้ใหญ่ • ระดับ I"}
+  };
+
+  const origMap = new WeakMap();
+  function walkText(node, fn){
+    if(node.nodeType === 3){ fn(node); }
+    else if(node.nodeType === 1 && !["SCRIPT","STYLE","NOSCRIPT"].includes(node.tagName) && node.id !== "goblet-lang-bar"){
+      for(let c of node.childNodes) walkText(c, fn);
+    }
+  }
+
+  function applyLang(lang){
+    localStorage.setItem("goblet_lang", lang);
+    document.querySelectorAll("#goblet-lang-bar button").forEach(b=>{
+      b.classList.toggle("active", b.dataset.lang === lang);
+    });
+    walkText(document.body, (node)=>{
+      if(!origMap.has(node)) origMap.set(node, node.nodeValue);
+      const raw = origMap.get(node);
+      const trimmed = raw.trim();
+      if(!trimmed) return;
+      if(lang === "en"){
+        node.nodeValue = raw;
+      } else if(DICT[trimmed] && DICT[trimmed][lang]){
+        node.nodeValue = raw.replace(trimmed, DICT[trimmed][lang]);
+      }
+    });
+  }
+
+  document.querySelectorAll("#goblet-lang-bar button").forEach(btn=>{
+    btn.addEventListener("click", ()=>applyLang(btn.dataset.lang));
+  });
+  const saved = localStorage.getItem("goblet_lang");
+  if(saved && saved !== "en") applyLang(saved);
+})();
+</script>
+
 </body>
 </html>
 " style="width:100%;height:780px;border:none;background:#ffffff;" loading="lazy" title="Brokerage Killers Interactive App"></iframe>
