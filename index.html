@@ -263,7 +263,7 @@
 </script>
 </head>
 <body>
-<div id="bk-floating-jump" style="position:fixed;top:12px;right:12px;z-index:9999;">
+<div id="bk-floating-jump" style="position:fixed;bottom:16px;right:16px;z-index:9999;">
   <a href="#brokerage-killers-desk" onclick="event.preventDefault();document.getElementById('brokerage-killers-desk').scrollIntoView({behavior:'smooth'});" style="display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#0f172a,#1e293b);color:#38bdf8;border:1.5px solid #38bdf8;padding:8px 14px;border-radius:999px;font-family:system-ui,sans-serif;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 4px 16px rgba(2,6,23,0.65);">
     <span>⚡ Brokerage Killers™ (0% Commission)</span>
     <span style="font-size:14px;">↓</span>
@@ -1126,7 +1126,7 @@ async function runBrokerageKillersEdge() {
   out.innerHTML = `✅ <strong>Schemetrix™ Receipt Minted:</strong> ${receipt.receiptId} | Est. Brokerage Saved: ₹${receipt.estimatedBrokerageSavedINR.toLocaleString('en-IN')}<br><span style="color:#94a3b8;">Opening WhatsApp Registry Desk...</span>`;
 
   const waUrl = `https://wa.me{encodeURIComponent(slip)}`;
-  window.open(waUrl, '_blank', 'noopener');
+  window.location.href = waUrl;
 }
 </script>
 </body>
@@ -1339,7 +1339,7 @@ async function runBrokerageKillersEdge() {
     },
     matrix:{
       title:"02. ELEMENTS & COMPOUNDS DASHBOARD • SYSTEM MATRIX (0.0–9.0)",
-      html:"<p><b>Elements (Tier 0 Raw Units):</b> Land, freshwater, sand, timber, solar/airspace, and direct rental units indexed with 0.00 debt leverage and London Gold Fix parity.<br><b>Compounds (Verified Ventures):</b> Cafés, boutique stays, and craft brands audited by BAX with a <b>25% minimum seller margin floor</b> and 15%–35% peer privileges out of replaced ad spend.<br><b>Layers 0.0–9.0:</b> 0.0 Zero-Point Genesis (Inheritance Codex Aether) → 1.0 Collective Pool (#001–#600) → 6.0 BAX &amp; AUMMTesseract™ Engine → 8.0 Anti-Illusionism → 9.0 Node 01 Goa &amp; BrokerageKillers.com™ (Feb 28, 2027).</p>"
+      html:"<p><b>Elements (Tier 0 Raw Units):</b> Land, freshwater, sand, timber, solar/airspace, and direct rental units indexed with 0.00 debt leverage and London Gold Fix parity.<br><b>Compounds (Verified Ventures):</b> Cafés, boutique stays, and craft brands audited by BAX with a <b>25% minimum seller margin floor</b> and 15%–35% peer privileges out of replaced ad spend.<br><b>Layers 0.0–9.0:</b> 0.0 Zero-Point Genesis (Inheritance Codex Aether) → 1.0 Collective Pool (#001–#600) → 6.0 BAX &amp; AUMMTesseract™ Engine → 8.0 Anti-Illusionism → 9.0 Node 01 Goa &amp; BrokerageKillers.com™ (Feb 28, 2026).</p>"
     },
     classes:{
       title:"03. TODAY'S CLASSES & STUDIES OF THE DAY ("+new Date().toDateString()+")",
