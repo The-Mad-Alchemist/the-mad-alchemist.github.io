@@ -1129,6 +1129,67 @@ function verifySerial() {
 })();
 </script>
 
+
+<!-- LIVE DECENTRALIZED NODE TELEMETRY WIDGET -->
+<style>
+#goblet-node-hud{position:fixed;bottom:14px;left:14px;z-index:99998;background:rgba(12,14,18,0.92);border:1px solid rgba(52,211,153,0.45);border-radius:12px;padding:10px 14px;color:#e4e4e7;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,0.55);max-width:290px}
+#goblet-node-hud .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+#goblet-node-hud .dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 8px #10b981;display:inline-block;margin-right:6px}
+#goblet-node-hud .dot.off{background:#ef4444;box-shadow:0 0 8px #ef4444}
+#goblet-node-hud .muted{color:#a1a1aa;font-size:10px}
+#goblet-node-hud button{margin-top:6px;width:100%;background:rgba(16,185,129,0.16);border:1px solid rgba(16,185,129,0.5);color:#6ee7b7;border-radius:6px;padding:4px 8px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit}
+#goblet-node-hud button:hover{background:rgba(16,185,129,0.3)}
+</style>
+<div id="goblet-node-hud">
+  <div class="row">
+    <span><span id="gn-dot" class="dot"></span><strong id="gn-status">CONNECTING...</strong></span>
+    <span class="muted">PEERS: <strong id="gn-peers">-</strong></span>
+  </div>
+  <div class="muted">NODE: <span id="gn-id">initializing</span></div>
+  <div class="muted">HEIGHT: <span id="gn-height">-</span> | HASH: <span id="gn-hash">-</span></div>
+  <button id="gn-ping" type="button">+ SIGN &amp; BROADCAST PING</button>
+</div>
+<script>
+(function(){
+  const BASE = "https://saturday-lit-bailey-gel.trycloudflare.com";
+  const elStatus = document.getElementById("gn-status");
+  const elDot = document.getElementById("gn-dot");
+  const elPeers = document.getElementById("gn-peers");
+  const elId = document.getElementById("gn-id");
+  const elHeight = document.getElementById("gn-height");
+  const elHash = document.getElementById("gn-hash");
+  const btnPing = document.getElementById("gn-ping");
+
+  async function refreshNode(){
+    try{
+      const res = await fetch(BASE + "/status", {cache:"no-store"});
+      const d = await res.json();
+      elStatus.textContent = d.status || "ONLINE";
+      elDot.classList.remove("off");
+      elPeers.textContent = d.peersConnected ?? 0;
+      elId.textContent = d.nodeId || "unknown";
+      elHeight.textContent = d.blockHeight ?? 0;
+      elHash.textContent = d.latestHash ? d.latestHash.slice(0,10) + "..." : "-";
+    }catch(e){
+      elStatus.textContent = "NODE OFFLINE";
+      elDot.classList.add("off");
+    }
+  }
+
+  btnPing.addEventListener("click", async ()=>{
+    btnPing.textContent = "SIGNING...";
+    try{
+      await fetch(BASE + "/submit?data=" + encodeURIComponent("WEB_PING_" + Date.now()));
+      await refreshNode();
+    }catch(e){}
+    btnPing.textContent = "+ SIGN & BROADCAST PING";
+  });
+
+  refreshNode();
+  setInterval(refreshNode, 5000);
+})();
+</script>
+
 </body>
 </html>
 " style="width:100%;height:780px;border:none;background:#ffffff;" loading="lazy" title="Brokerage Killers Interactive App"></iframe>
